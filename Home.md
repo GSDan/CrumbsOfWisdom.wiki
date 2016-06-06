@@ -16,7 +16,7 @@ All of this allows older citizens to engage in our university and facilitates ne
 
 Please click below to find out more about our project!
 
-[The Advice Server ](https://github.com/GSDan/CrumbsofWisdom/wiki/TheAdviceServer) 
+[The Advice Server ](https://github.com/GSDan/CrumbsofWisdom/wiki/The-Advice-Server) 
 
 The "Moan Box" (The "Moan Box")
 
