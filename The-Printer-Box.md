@@ -37,3 +37,33 @@ If there is no new image to be downloaded then this response will be printed:
 
                 print "ALREADY CACHED", localPath
 
+The code below checks the server on a separate thread and then initialises the GPIO, pins and states of the button. When the button on the top of the Printer Box is pressed, and the state is 1, it will send a response that it is printing an image. 
+
+    try:
+
+            # Check the server on a separate thread
+	    serverPollThread = threading.Thread(name="AdviceServer", target=RefreshAdvice)
+	    serverPollThread.setDaemon(True)
+	    serverPollThread.start()
+	
+            #initialising GPIO + pins + states
+            GPIO.setmode (GPIO.BOARD)
+            GPIO.setup (gBut, GPIO.IN, GPIO.PUD_UP)
+            butState = 1
+        
+            while True:
+                    but = GPIO.input (gBut)
+                    if but != butState:
+                            if but == 1:                            
+                                    print "printing image"
+
+Using the subprocess library, the Pipsta printer will print out a random image from the downloads folder, or if there is no image to print, it will send a response saying so. 
+
+        if os.listdir(downloadsFolder):
+                                        thisAdvice = random.choice(os.listdir(downloadsFolder))
+                                        localPath = os.path.join(downloadsFolder, thisAdvice)
+			
+                                        subprocess.call(["python", "pipsta.py", localPath])
+
+                                    else:
+                                        print "No images to print"
