@@ -4,14 +4,14 @@
 
 The software on the raspberry pi searches for any new 'advice files', or images, sent to the server and downloads them and saves them. It also enables the printer to print out saved images from the downloads folder when a button is pressed. 
 
-The Python script calls on the threading library to allow the RPi to check for new image files on the server every 60 seconds and also checks the server on a separate thread and prints an image when the button is pressed. 
+The Python script calls on the threading library to allow the RPi to check for new image files on the server every 60 seconds. It also checkhread and prints an image when the button is pressed. 
 
     import threading
     import subprocess
     import RPi.GPIO as GPIO 
     from time import sleep 
 
-The code that defines where the RPi retrieves the image files from (the server), and saves them to (the downloads folder) is only a few lines of code: 
+The code that defines where the RPi retrieves the image files from (the server), and saves them to (the downloads folder) is only two lines of code: 
 
     downloadsFolder = "./AdviceFiles"
     serverAddress = "http://46.101.42.140:1337/"
@@ -31,7 +31,7 @@ Then, within the while loop, the image file is retrieved from the Advice Server,
 
                     print "DOWNLOADING:", advice["filename"]
 
-If there is no new image to be downloaded then this response will be printed: 
+If this image has already been downloaded then, this response will be printed: 
 
     else:
 
@@ -57,7 +57,7 @@ The code below checks the server on a separate thread and then initialises the G
                             if but == 1:                            
                                     print "printing image"
 
-Using the subprocess library, the Pipsta printer will print out a random image from the downloads folder, or if there is no image to print, it will send a response saying so. 
+Using the subprocess library a Pipsta-supplied script is called which prints out a random image from the downloads folder using the Pipsta printer. If there is no image to print, it will send a response saying so. 
 
         if os.listdir(downloadsFolder):
                                         thisAdvice = random.choice(os.listdir(downloadsFolder))
