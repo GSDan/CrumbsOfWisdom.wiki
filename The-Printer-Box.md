@@ -1,1 +1,39 @@
-The Printer Box 
+# The Printer Box 
+
+## Raspberry Pi Software 
+
+The software on the raspberry pi searches for any new 'advice files', or images, sent to the server and downloads them and saves them. It also enables the printer to print out saved images from the downloads folder when a button is pressed. 
+
+The Python script calls on the threading library to allow the RPi to check for new image files on the server every 60 seconds and also checks the server on a separate thread and prints an image when the button is pressed. 
+
+    import threading
+    import subprocess
+    import RPi.GPIO as GPIO 
+    from time import sleep 
+
+The code that defines where the RPi retrieves the image files from (the server), and saves them to (the downloads folder) is only a few lines of code: 
+
+    downloadsFolder = "./AdviceFiles"
+    serverAddress = "http://46.101.42.140:1337/"
+
+Then, within the while loop, the image file is retrieved from the Advice Server, and saved. The file is downloaded if it doesn't exist locally. A response ("DOWNLOADING") is printed to ensure that the system is working. 
+
+    while True:
+           result = requests.get(serverAddress + "advice")
+
+            for advice in result.json():
+                localPath = os.path.join(downloadsFolder, os.path.basename(advice["filename"]))
+
+                #Download the file if it doesn't exist locally
+                if not os.path.isfile(localPath):
+                    params = {"fd" : advice["filename"]}
+                    r = requests.get(serverAddress + "file/download", params=params, stream=True)
+
+                    print "DOWNLOADING:", advice["filename"]
+
+If there is no new image to be downloaded then this response will be printed: 
+
+    else:
+
+                print "ALREADY CACHED", localPath
+
