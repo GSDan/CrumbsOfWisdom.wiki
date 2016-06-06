@@ -18,9 +18,9 @@ Please click below to find out more about our project!
 
 [The Advice Server ](https://github.com/GSDan/CrumbsofWisdom/wiki/The-Advice-Server) 
 
-The "Moan Box" (The "Moan Box")
+[The "Moan Box" ](https://github.com/GSDan/CrumbsofWisdom/wiki/The-Moan-Box)
 
-The Biscuit Box (The Biscuit Box)
+[The Biscuit Box ](https://github.com/GSDan/CrumbsOfWisdom/wiki/The-Biscuit-Box)
 
-The Printer Box (The Printer Box) 
+[The Printer Box](https://github.com/GSDan/CrumbsOfWisdom/wiki/The-Printer-Box) 
 
