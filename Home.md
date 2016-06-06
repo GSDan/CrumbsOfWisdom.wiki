@@ -1,4 +1,4 @@
-# Header 1 Crumbs of Wisdom
+# Crumbs of Wisdom
 
 Hello and welcome to The Crumbs of Wisdom Project Wiki!
 
