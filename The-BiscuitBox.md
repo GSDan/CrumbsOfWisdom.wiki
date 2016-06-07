@@ -10,10 +10,11 @@ The program is contained within CrumbsOfWisdom/biscuitBox/main.py. It requires t
 
 As well as a WiFi adapter, a way of playing audio and a camera, the BiscuitBox requires this GPIO-connected hardware:
 
-Pin 16 = Light-controlled variable resistor inside the box (Also requires 3V3 power pin)
-Pin 15 = Button on the outside of the box for taking a photo
-Pin 22 = Skip question button inside the box
-Pin 7 = LED on the outside of the box, signalling that a new question has been downloaded
+* Pin 16 = Light-controlled variable resistor inside the box (Also requires 3V3 power pin)
+* Pin 15 = Button on the outside of the box for taking a photo
+* Pin 22 = Skip question button inside the box
+* Pin 7 = LED on the outside of the box, signalling that a new question has been downloaded
+
 All GPIO components also require a ground connection.
 
 ### Server Thread
