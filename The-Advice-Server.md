@@ -19,4 +19,25 @@ To launch the server, navigate to the CrumbsOfWisdom/adviceServer directory and 
 
     `sudo sails lift`
 
+**Using the REST API**
+
+During debug, the Sails.js service runs on port 1337 and port 80 when in production. If you followed the steps above, you'll be able to access it in your browser at [http://localhost:1337](http://localhost:1337). The following routes are to be appended to this address.
+
+* **/question GET [POST and PUT disabled]**
+
+Returns an array of all  questions submitted to the server in JSON, with the following format:
+`[
+  {
+    "filename": "questions/eb4e125d-04c6-481c-8a9c-dbfac543f9a3.mp3",
+    "answered": true,
+    "createdAt": "2016-06-03T16:03:27.046Z",
+    "updatedAt": "2016-06-06T15:52:31.059Z",
+    "id": "5751aa4febd319882686e98c"
+  }
+]`
+
+* **/question/getNew GET**
+
+The same as the above, but only returns questions which have not been replied to or skipped.
+
 
