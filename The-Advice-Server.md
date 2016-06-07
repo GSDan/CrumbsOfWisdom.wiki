@@ -26,15 +26,16 @@ During debug, the Sails.js service runs on port 1337 and port 80 when in product
 * **/question GET [POST and PUT disabled]**
 
 Returns an array of all  questions submitted to the server in JSON, with the following format:
-`[
-  {
-    "filename": "questions/eb4e125d-04c6-481c-8a9c-dbfac543f9a3.mp3",
-    "answered": true,
-    "createdAt": "2016-06-03T16:03:27.046Z",
-    "updatedAt": "2016-06-06T15:52:31.059Z",
-    "id": "5751aa4febd319882686e98c"
-  }
-]`
+
+    [
+      {
+        "filename": "questions/eb4e125d-04c6-481c-8a9c-dbfac543f9a3.mp3",
+        "answered": true,
+        "createdAt": "2016-06-03T16:03:27.046Z",
+        "updatedAt": "2016-06-06T15:52:31.059Z",
+        "id": "5751aa4febd319882686e98c"
+      }
+    ]
 
 * **/question/getNew GET**
 
