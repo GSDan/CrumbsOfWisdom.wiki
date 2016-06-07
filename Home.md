@@ -1,5 +1,6 @@
 # Crumbs of Wisdom
 
+
 Hello and welcome to The Crumbs of Wisdom Project Wiki!
 
 The Crumbs of Wisdom Project was informed by a workshop conducted with older citizens in which we investigated how they felt about their relationship with the university and its students. The older participants told us that they felt that students viewed them as one homogenous group, and that they did not get the chance to interact with students on an individual level. 
