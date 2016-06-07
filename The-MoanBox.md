@@ -3,6 +3,8 @@
 ## About
 The MoanBox is the first object to interact with in the Crumbs of Wisdom system flow. It is a device designed to record an audio message and to send it to the AdviceServer. The casing is a cookie tin which is modified to be installed like wall-mounted telephone. The user interface is kept very simple: A telephone handle is used to listen to instructions and record messages. A big button on the front side of the box starts and stops the recording. As soon as a recording is started, a red LED lights up and stays on until the recording is stopped. 
 
+
+
 ## Hardware
 The MoanBox comprises the following components:
 * a bicuit tin for the casing of the device
