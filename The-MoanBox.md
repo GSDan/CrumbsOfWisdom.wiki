@@ -18,6 +18,8 @@ The Moan Box comprises the following components:
 Some of the components are supposed to be placed on outside of the tin box, such as for example the push button and LED. Therefore, tools for metal cutting and drilling are also needed.
 In the inside, the components are kept in place by a custom tailored stackable acrylic frame. We built this frame by designing the frame parts in Adobe Illustrator and fabricating them with a laser cutter and a clear cast acrylic sheet (800x400x3mm).
 
+In our device we connected the push button to GPIO pin 7 and the LED to pin 10. The handset telephone is connected to any of the USB slots via a USB sound card and a headset adapter cable. 
+
 ## Raspberry Pi Configuration
 In order to run the moanBox.py program, the Pi needs to be configured for WiFi access and sound line-in/line-out via an external USB sound card. For replicating this project please take care of the following important setup steps:
 
