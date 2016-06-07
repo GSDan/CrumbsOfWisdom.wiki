@@ -33,8 +33,12 @@ In order to run the moanBox.py program, the Pi needs to be configured for WiFi a
 
 ## Software 
 
-The Raspberry Pi 3 only needs to run the `moanBox.py` program which takes care of all device tasks:
-* It connects the MoanBox to the Advice Server.
+Two files are needed to operate the Moan Box:
+* `launch.sh` makes sure that the Moan Box program is started with every system boot.
+* `moanBox.py` provides all device functionality including recordings, system feedback to the user and communication with the server.
+
+In detail, `moanBox.py` program takes care of the following device tasks:
+* It connects the MoanBox to the Advice Server and communicates with it via the `sendQuestion()` and `uploadQuestion()` functions.
 * When the button is pressed, it starts to record an audio message which is only stopped when the button is pressed again.
 * After the recording is finished, the program converts the resulting WAV-file into a high-quality MP3 and moves it to a specified folder.
 * A second thread running in the background checks for new files in the recordings folder, uploads them to the server and deletes them after successful upload.
