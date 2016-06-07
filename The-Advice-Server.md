@@ -6,12 +6,12 @@ The AdviceServer is an extremely simple Sails.js project. It features two databa
 **Getting started**
 To launch the server, navigate to the CrumbsOfWisdom/adviceServer directory and follow these steps:
 
-*Install Sails.js onto your system:
+* Install Sails.js onto your system:
     `sudo npm -g install sails`
-*Install any needed node libraries:
+* Install any needed node libraries:
     `sudo npm install`
-*Update config/connections.js with the correct database connection details (e.g. MongoDB login) and choose the desired connection in config/models.js. If you don't have a database installed, you can use "localDiskDb" for testing.
-*Start the server:
+* Update config/connections.js with the correct database connection details (e.g. MongoDB login) and choose the desired connection in config/models.js. If you don't have a database installed, you can use "localDiskDb" for testing.
+* Start the server:
     `sudo sails lift`
 
 
