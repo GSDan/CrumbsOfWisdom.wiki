@@ -1,5 +1,8 @@
 # The "Moan Box" 
 
+## About
+The MoanBox is the first object to interact with in the Crumbs of Wisdom system flow. It is a device designed to record an audio message and to send it to the AdviceServer. The casing is a cookie tin which is modified to be installed like wall-mounted telephone. The user interface is kept very simple: A telephone handle is used to listen to instructions and record messages. A big button on the front side of the box starts and stops the recording. As soon as a recording is started, a red LED lights up and stays on until the recording is stopped. 
+
 ## Hardware
 The Moan Box comprises the following components:
 * a bicuit tin for the casing of the device
@@ -13,7 +16,16 @@ The Moan Box comprises the following components:
 * fabrication materials such as cables, bolts, nuts and acrylics for laser cutting 
 
 ## Raspberry Pi Configuration
-In order to run the moanBox.py program, the Pi needs to be configured for WiFi access and sound line-in/line-out via an external USB sound card. 
+In order to run the moanBox.py program, the Pi needs to be configured for WiFi access and sound line-in/line-out via an external USB sound card. For replicating this project please take care of the following important setup steps:
+
+1. **WiFi**: Get the Pi connected to WiFi, so it can connect to the AdviceServer.
+2. **Sound Settings**: Sound settings on the Raspberry Pi are controlled by [adjusting the ALSA configuration files](http://alsa.opensrc.org/MultipleCards#alsa.conf_structure). The Pi has by default only an in-built line-out connection, so the Pi needs to be connected to the telephone handle by means of a USB sound card and a headset adapter. Accordingly, the ALSA settings need to be changed, so that the USB sound card becomes the new default sound channel and that this default setting is persistent for every reboot. Also make sure the volumes settings are cofigured appropriately by using the `alsamixer`. The specific settings will depend on your respective hardware, but there are several tutorials out there helping with the setup:
+* [http://computers.tutsplus.com/articles/using-a-usb-audio-device-with-a-raspberry-pi--mac-55876](http://computers.tutsplus.com/articles/using-a-usb-audio-device-with-a-raspberry-pi--mac-55876)
+* [http://mutsuda.com/2012/09/07/raspberry-pi-into-an-audio-spying-device/](http://mutsuda.com/2012/09/07/raspberry-pi-into-an-audio-spying-device/)
+* [http://www.g7smy.co.uk/2013/08/recording-sound-on-the-raspberry-pi/](http://www.g7smy.co.uk/2013/08/recording-sound-on-the-raspberry-pi/)
+* [http://blog.scphillips.com/posts/2013/01/sound-configuration-on-raspberry-pi-with-alsa/](http://blog.scphillips.com/posts/2013/01/sound-configuration-on-raspberry-pi-with-alsa/)
+3. **MP3 codec**: The `arecord` command save recordings in WAV format. However, this results in big files which would take long to upload on the server. Therefore the WAV-files need to be converted into MP3-files. To facilitate this, the LAME codec needs to be installed.
+> sudo apt-get install lame
 
 ## Software 
 
