@@ -39,6 +39,6 @@ Two files are needed to operate the Moan Box:
 
 In detail, `moanBox.py` program takes care of the following device tasks:
 * It connects the MoanBox to the Advice Server and communicates with it via the `sendQuestion()` and `uploadQuestion()` functions.
-* When the button is pressed, it starts to record an audio message which is only stopped when the button is pressed again.
-* After the recording is finished, the program converts the resulting WAV-file into a high-quality MP3 and moves it to a specified folder.
+* When the button is pressed, the program starts to record an audio message by sending an `arecord` bash-command. The recording is stopped when the button is pressed again and the script kills the terminal process.
+* After the recording is finished, the program converts the resulting WAV-file into a high-quality MP3 (using a `lame` shell command) and moves it to a specified folder.
 * A second thread running in the background checks for new files in the recordings folder, uploads them to the server and deletes them after successful upload.
