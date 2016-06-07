@@ -1,10 +1,10 @@
-# The "Moan Box" 
+# The "MoanBox" 
 
 ## About
 The MoanBox is the first object to interact with in the Crumbs of Wisdom system flow. It is a device designed to record an audio message and to send it to the AdviceServer. The casing is a cookie tin which is modified to be installed like wall-mounted telephone. The user interface is kept very simple: A telephone handle is used to listen to instructions and record messages. A big button on the front side of the box starts and stops the recording. As soon as a recording is started, a red LED lights up and stays on until the recording is stopped. 
 
 ## Hardware
-The Moan Box comprises the following components:
+The MoanBox comprises the following components:
 * a bicuit tin for the casing of the device
 * a handset in shape of a old-fashioned telephone handle
 * a Raspberry Pi 3
@@ -35,8 +35,8 @@ In order to run the moanBox.py program, the Pi needs to be configured for WiFi a
 
 ## Software 
 
-Two files are needed to operate the Moan Box:
-* `launch.sh` makes sure that the Moan Box program is started with every system boot.
+Two files are needed to operate the MoanBox:
+* `launch.sh` makes sure that the MoanBox program is started with every system boot.
 * `moanBox.py` provides all device functionality including recordings, system feedback to the user and communication with the server.
 
 In detail, `moanBox.py` program takes care of the following device tasks:
