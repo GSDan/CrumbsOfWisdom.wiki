@@ -49,7 +49,7 @@ We call on the subprocess library to ensure that we can play instructions, recor
 
 A while loop listens for the user to press the button, and either begins recording, or if the LED goes off when the button is pressed, it stops recording and processes the audio file. 
 
-while True:
+    while True:
 		    but = GPIO.input(gBut)
 		    if but != butState:
 			    if but == 0:
