@@ -15,6 +15,9 @@ The Moan Box comprises the following components:
 * a big push button
 * fabrication materials such as cables, bolts, nuts and acrylics for laser cutting 
 
+Some of the components are supposed to be placed on outside of the tin box, such as for example the push button and LED. Therefore, tools for metal cutting and drilling are also needed.
+In the inside, the components are kept in place by a custom tailored stackable acrylic frame. We built this frame by designing the frame parts in Adobe Illustrator and fabricating them with a laser cutter and a clear cast acrylic sheet (800x400x3mm).
+
 ## Raspberry Pi Configuration
 In order to run the moanBox.py program, the Pi needs to be configured for WiFi access and sound line-in/line-out via an external USB sound card. For replicating this project please take care of the following important setup steps:
 
@@ -27,8 +30,12 @@ In order to run the moanBox.py program, the Pi needs to be configured for WiFi a
     * [http://mutsuda.com/2012/09/07/raspberry-pi-into-an-audio-spying-device/](http://mutsuda.com/2012/09/07/raspberry-pi-into-an-audio-spying-device/)
     * [http://www.g7smy.co.uk/2013/08/recording-sound-on-the-raspberry-pi/](http://www.g7smy.co.uk/2013/08/recording-sound-on-the-raspberry-pi/)
     * [http://blog.scphillips.com/posts/2013/01/sound-configuration-on-raspberry-pi-with-alsa/](http://blog.scphillips.com/posts/2013/01/sound-configuration-on-raspberry-pi-with-alsa/)
-3. 
 
 ## Software 
 
 The Raspberry Pi 3 
+As soon as the device is powered (by a standard electricity plug), a boot routine starts the MoanBox program. The Python script takes care of the following tasks:
+•	It connects the MoanBox to the Advice Server.
+•	When the button is pressed, it starts to record an audio message which is only stopped when the button is pressed again.
+•	After the recording is finished, the program converts the resulting WAV-file into a high-quality MP3 and moves it to a specified folder.
+•	A second thread running in the background checks for new files in the recordings folder, uploads them to the server and deletes them after successful upload.
