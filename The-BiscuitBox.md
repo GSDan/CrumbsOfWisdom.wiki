@@ -4,7 +4,19 @@ The BiscuitBox is the most complex part of the CrumbsOfWisdom project, featuring
 
 It runs on four main threads: one checking for any unanswered questions on the server, one monitoring the light levels, one checking if buttons have been pressed and another managing logic for playing the question audio files.
 
-## Server Thread
+The program is contained within CrumbsOfWisdom/biscuitBox/main.py. It requires the requests, subprocess and PIL libraries as well as mplayer.
+
+### Hardware
+
+As well as a WiFi adapter, a way of playing audio and a camera, the BiscuitBox requires this GPIO-connected hardware:
+
+Pin 16 = Light-controlled variable resistor inside the box (Also requires 3V3 power pin)
+Pin 15 = Button on the outside of the box for taking a photo
+Pin 22 = Skip question button inside the box
+Pin 7 = LED on the outside of the box, signalling that a new question has been downloaded
+All GPIO components also require a ground connection.
+
+### Server Thread
 
 This thread - running the RefreshQuestions function - is very similar in function to how the PrinterBox refreshes for new images from the server. It uses the AdviceServer's question/getNew route to get a list of unanswered questions every few minutes. If it receives a question which isn't present in the local downloads cache, it downloads the file ready for playback.
 
