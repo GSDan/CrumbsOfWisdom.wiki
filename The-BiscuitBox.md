@@ -1,5 +1,7 @@
 # The BiscuitBox
 
+
+
 The BiscuitBox is the most complex part of the CrumbsOfWisdom project, featuring several input methods, threading and networking. The embedded Raspberry Pi Zero downloads unanswered questions from the AdviceServer and plays one when the box is opened. The user may write a reply onto a supplied post-it note, place the reply onto the camera platform and close the box, before using an external button to take a photo of the note. The photo is then uploaded to the AdviceServer as a piece of advice for use by the PrinterBox. Unwanted questions can be skipped without writing advice by pressing another button.
 
 It runs on four main threads: one checking for any unanswered questions on the server, one monitoring the light levels, one checking if buttons have been pressed and another managing logic for playing the question audio files.
